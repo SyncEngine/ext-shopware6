@@ -5,6 +5,7 @@ namespace SyncEngine\Shopware\Flow\Action;
 use Shopware\Core\Content\Flow\Dispatching\Action\FlowAction;
 use Shopware\Core\Content\Flow\Dispatching\StorableFlow;
 use SyncEngine\Shopware\Service\EndpointDispatcherService;
+use SyncEngine\Shopware\Service\ShopwarePayloadService;
 
 class TriggerSyncEngineEndpointAction extends FlowAction
 {
@@ -93,7 +94,7 @@ class TriggerSyncEngineEndpointAction extends FlowAction
             return [
                 'type' => $candidate['type'],
                 'id' => $id,
-                'payload' => $this->sanitizeValue($flow->getData($candidate['dataKey'])),
+                'payload' => ShopwarePayloadService::stripSecrets($this->sanitizeValue($flow->getData($candidate['dataKey']))),
             ];
         }
 
