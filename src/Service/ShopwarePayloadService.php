@@ -12,6 +12,9 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 
 class ShopwarePayloadService
 {
+    /** Credential fields of customer entities, which Shopware's own API never exposes. */
+    private const SECRET_FIELDS = ['password', 'legacyPassword', 'legacyEncoder', 'hash', 'recoveryCustomer'];
+
     private EntityRepository $productRepository;
     private EntityRepository $orderRepository;
     private EntityRepository $customerRepository;
@@ -70,6 +73,25 @@ class ShopwarePayloadService
         ];
     }
 
+    /**
+     * Remove credential fields at any depth, e.g. of a customer loaded as association of an order.
+     */
+    public static function stripSecrets($value)
+    {
+        if (!is_array($value)) {
+            return $value;
+        }
+
+        $clean = [];
+        foreach ($value as $key => $item) {
+            if (!in_array($key, self::SECRET_FIELDS, true)) {
+                $clean[$key] = self::stripSecrets($item);
+            }
+        }
+
+        return $clean;
+    }
+
     public function normalizeValue($value, int $depth = 0)
     {
         if ($depth >= 4) {
@@ -114,7 +136,7 @@ class ShopwarePayloadService
             return $this->getDeletedEntityData($type, $id);
         }
 
-        $normalized = $this->normalizeValue($entity);
+        $normalized = self::stripSecrets($this->normalizeValue($entity));
         if (!is_array($normalized)) {
             return $this->getDeletedEntityData($type, $id);
         }
