@@ -9,6 +9,7 @@ Shopware 6 plugin that connects a Shopware instance to [SyncEngine](https://sync
 - **Entity event dispatching** for Product, Order, and Customer create/update/delete operations
 - **Shopware Flow Builder integration** with action `Trigger SyncEngine Endpoint` (endpoint picker, optional trigger-event override, optional custom JSON payload)
 - **Connector action routes** for status, cache refresh, trigger-map inspection, endpoint listing, per-endpoint status, and per-endpoint execute
+  (require the `system_config:read` permission, execute requires `system_config:update`; this also applies to the integration SyncEngine connects with)
 - **Shopware Administration tools** with a tabbed **SyncEngine Connector** view for endpoint status and mapped triggers
 - **On-demand endpoint status loading** from the admin page, with per-endpoint execute actions and inline trace counters
 - **Refresh trust + throttling** to protect refresh endpoint from request storms

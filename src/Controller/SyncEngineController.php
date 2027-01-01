@@ -38,7 +38,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/status',
         name: 'api.action.syncengine.status',
-        methods: ['GET']
+        methods: ['GET'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:read']]
     )]
     public function status(): JsonResponse
     {
@@ -51,7 +52,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/refresh',
         name: 'api.action.syncengine.refresh',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:read']]
     )]
     public function refresh(Request $request): JsonResponse
     {
@@ -85,7 +87,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/trigger-map',
         name: 'api.action.syncengine.trigger_map',
-        methods: ['GET']
+        methods: ['GET'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:read']]
     )]
     public function triggerMap(): JsonResponse
     {
@@ -99,7 +102,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/endpoints',
         name: 'api.action.syncengine.endpoints',
-        methods: ['GET']
+        methods: ['GET'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:read']]
     )]
     public function endpoints(): JsonResponse
     {
@@ -128,7 +132,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/endpoint-status',
         name: 'api.action.syncengine.endpoint_status',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:read']]
     )]
     public function endpointStatus(Request $request): JsonResponse
     {
@@ -179,7 +184,8 @@ class SyncEngineController extends AbstractController
     #[Route(
         path: '/api/_action/syncengine/endpoint-execute',
         name: 'api.action.syncengine.endpoint_execute',
-        methods: ['POST']
+        methods: ['POST'],
+        defaults: [PlatformRequest::ATTRIBUTE_ACL => ['system_config:update']]
     )]
     public function endpointExecute(Request $request): JsonResponse
     {

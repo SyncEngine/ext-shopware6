@@ -115,8 +115,8 @@ class Client
 
     public function getEndpointStatus(string $endpoint, bool $refresh = false): array
     {
-        $endpoint = trim($endpoint, '/');
-        if ($endpoint === '') {
+        $endpoint = $this->encodeEndpoint($endpoint);
+        if ($endpoint === null) {
             return ['success' => false, 'error' => 'Invalid endpoint.'];
         }
 
@@ -140,10 +140,10 @@ class Client
 
     public function triggerEndpoint(string $endpoint, array $payload = [], string $action = ''): array
     {
-        $endpoint = trim($endpoint, '/');
+        $endpoint = $this->encodeEndpoint($endpoint);
         $action = trim($action, '/');
 
-        if ($endpoint === '') {
+        if ($endpoint === null) {
             return ['success' => false, 'error' => 'Invalid endpoint.'];
         }
 
@@ -168,6 +168,20 @@ class Client
         }
 
         return is_array($result) ? $result : ['success' => true, 'data' => $result];
+    }
+
+    /**
+     * An endpoint name is a single URL path segment: never let it change the request path or query.
+     */
+    private function encodeEndpoint(string $endpoint): ?string
+    {
+        $endpoint = trim($endpoint, '/');
+
+        if ($endpoint === '' || $endpoint === '.' || $endpoint === '..' || strpbrk($endpoint, '/\\?#%') !== false) {
+            return null;
+        }
+
+        return rawurlencode($endpoint);
     }
 
     public function request(string $endpoint, string $method = 'GET', array $options = []): array
